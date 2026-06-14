@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-task-conditioning"
+version = "0.1.0"
+description = "Evaluate task-name and task-definition prompting with Qwen3."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "datasets>=3.0,<5",
+  "huggingface-hub>=0.34,<2",
+  "mlflow>=3.0,<4",
+  "openai>=1.100,<3",
+  "pandas>=2.2,<4",
+  "requests>=2.32,<3",
+  "rouge-score>=0.1.2,<0.2",
+  "sacrebleu>=2.5,<3",
+]
+
+[project.scripts]
+task-prepare = "task_conditioning.prepare:main"
+task-generate = "task_conditioning.generate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+task_conditioning = ["resources/*.json"]

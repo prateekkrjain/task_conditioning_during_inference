@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Private credentials
+credentials/hf_token
+.env
+.env.*
+
+# Prepared and generated experiment data
+data/*.json
+results/*
+logs/
+!results/README.md
+
+# MLflow runtime
+mlruns/
+mlflow.db
+*.db-shm
+*.db-wal
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Packaging and coverage
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
